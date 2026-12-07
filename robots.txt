@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://careers.demokrat-consulting.ru/sitemap.xml
+Sitemap: https://demokratassistent-lab.github.io/demokrat-careers/sitemap.xml
