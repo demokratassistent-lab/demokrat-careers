@@ -129,8 +129,9 @@
   }
   function loadVacancies() {
     var fallback = function () { return rowsToVacancies(window.FALLBACK_VACANCIES || []); };
-    if (!CFG.vacanciesCsvUrl) return Promise.resolve(fallback());
-    return fetch(CFG.vacanciesCsvUrl, { cache: "no-store" })
+    var url = CFG.vacanciesCsvUrl || (CFG.formEndpoint ? CFG.formEndpoint + "?vacancies=1" : "");
+    if (!url) return Promise.resolve(fallback());
+    return fetch(url, { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw 0; return r.text(); })
       .then(function (t) { var list = rowsToVacancies(parseCSV(t)); return list.length ? list : fallback(); })
       .catch(fallback);
